@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KL Consig - Empréstimo Consignado</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>KL Consig</h1>
+            <p>Simule seu empréstimo consignado com facilidade!</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <form id="loan-form">
+            <h2>Simule seu Empréstimo</h2>
+
+            <label>Nome Completo:</label>
+            <input type="text" id="nome" required>
+
+            <label>CPF:</label>
+            <input type="text" id="cpf" required>
+
+            <label>Telefone:</label>
+            <input type="tel" id="telefone" required>
+
+            <label>Email:</label>
+            <input type="email" id="email" required>
+
+            <label>Valor do Empréstimo (até R$ 15.000):</label>
+            <input type="number" id="valor" required max="15000">
+
+            <label>Nº de Parcelas (até 15x):</label>
+            <input type="number" id="parcelas" required max="15" min="1">
+
+            <button type="submit">Simular</button>
+        </form>
+
+        <div id="resultado" class="hidden">
+            <h3>Resultado da Simulação</h3>
+            <p id="resumo-simulacao"></p>
+            <div class="botoes">
+                <button onclick="alert('Solicitação enviada!')">Solicitar Empréstimo</button>
+                <a href="https://wa.me/5511999999999" target="_blank">
+                    <button class="whatsapp">Falar com Atendente</button>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 KL Consig. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        document.getElementById('loan-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nome = document.getElementById('nome').value;
+            const cpf = document.getElementById('cpf').value;
+            const telefone = document.getElementById('telefone').value;
+            const email = document.getElementById('email').value;
+            const valor = parseFloat(document.getElementById('valor').value);
+            const parcelas = parseInt(document.getElementById('parcelas').value);
+
+            if (valor > 15000 || parcelas > 15) {
+                alert("Valor ou número de parcelas excede o permitido.");
+                return;
+            }
+
+            const valorComJuros = valor * 1.35;
+            const valorParcela = (valorComJuros / parcelas).toFixed(2);
+
+            const resumo = `
+                Nome: ${nome}<br>
+                Valor Solicitado: R$ ${valor.toFixed(2)}<br>
+                Valor com Juros (35%): R$ ${valorComJuros.toFixed(2)}<br>
+                Parcelas: ${parcelas}x de R$ ${valorParcela}
+            `;
+
+            document.getElementById('resumo-simulacao').innerHTML = resumo;
+            document.getElementById('resultado').classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
